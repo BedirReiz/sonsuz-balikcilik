@@ -30,5 +30,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { giz
 root.__test = { C, D, O, U, Z };
 if (durum === 'yedek') U.tost('Son kayıt bozulmuştu, otomatik yedekten devam ediyorsun.', 'altin'); if (durum === 'bozuk') U.tost('Kayıt okunamadı. Yedek kodun varsa Ayarlar ekranından yükleyebilirsin.', 'hata'); if (!C.depo) U.tost('Bu tarayıcı kayda izin vermiyor. İlerlemen kapanınca silinir.', 'hata');
 if (durum === 'yok') { if (U.kurulabilir()) U.kur(() => U.nasil()); else U.nasil(); } else don(); U.ust(); C.kaydet(); requestAnimationFrame(kare); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => U.tost('Oyun güncellendi. Kapatıp açınca yeni sürüm gelir.', 'altin'));
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !root.__TEK) navigator.serviceWorker.register('sw.js').catch(() => { });
 })(window);

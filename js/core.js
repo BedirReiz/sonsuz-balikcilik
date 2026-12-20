@@ -23,7 +23,7 @@ C.yeni = () => {
     env: [], ans: {}, ozel: [], pop: D.BOLGE.map(() => 1), kota: { g: 0, n: {} }, tal: {}, aranan: [],
     tek: [], aktif: -1, isl: {}, filo: [], sirket: false, sube: 0, soz: null, sozT: [],
     akv: {}, haz: {}, anahtar: {}, hharita: 0, hgorev: null, sayac: {}, bas: {}, hik: 0, odul: {},
-    gun: { g: -1, l: [] }, sip: [], ars: {}, rak: D.RAKIP.map(r => ({ p: Math.round(600 * r.yet), y: r.yet })), sp: 0, rekor: {}, haftaT: -1, iz: {},
+    gun: { g: -1, l: [] }, sip: [], ars: {}, rak: D.RAKIP.map(r => ({ p: Math.round(600 * r.yet), y: r.yet })), sp: 0, rekor: {}, sonB: [], haftaT: -1, iz: {},
     ayar: { ses: 1, muzik: 1, titresim: 1, kalite: 'oto', yardim: 0 }, ilk: {}, son: Date.now(), sonYedek: 0, kayitT: Date.now() };
   D.EKP_SIRA.forEach(k => { S.ekp[k] = 0; S.sahip[k] = [{ t: 0, d: D.EKP[k].s[0].day || 0 }]; });
   gunluk(); siparisYenile(); aranan(); C.sozTeklif();
@@ -123,12 +123,14 @@ C.sans = () => 1 + (C.ek('sonar').sans + 6 * C.ars('sans') + 3 * ((S.tek[S.aktif
 C.agirlik = (b, ops = {}) => {
   const ev = ops.evre ?? C.evre(), mv = ops.mevsim ?? C.mevsim(), hv = ops.hava ?? C.hava(b.bolge);
   let w = D.RAR[b.rar].w;
-  if (ops.yem) w *= b.yem.includes(ops.yem) ? 1 : 0.05;
+  if (ops.yem) w *= b.yem.includes(ops.yem) ? 1 : 0.1;
   if (!b.evre.includes(EV[ev])) w *= b.rar >= 3 ? 0 : 0.1;
   if (!b.mev.includes(ME[mv])) w *= b.rar >= 2 ? 0 : 0.2;
   if (hv === 3 && b.evre === 'g') w *= 1.5; if (hv === 5 && b.rar >= 3) w *= 1.5; if (hv === 2 && b.rar >= 1) w *= 1.2;
   if (b.rar >= 2) w *= (ops.sans || 1) * (0.4 + 0.6 * S.pop[b.bolge]);
   if (b.rar >= 4 && !ops.rakip) w *= 1 + Math.min(2, (S.iz[b.bolge] || 0) / 60) + (C.bolgeTur(b.bolge) >= 5 ? 0.5 : 0);
+  /* çeşitlilik: son yakalananlar geri çekilir, henüz keşfedilmemiş türler biraz öne çıkar */
+  if (ops.cesit) { const k = S.sonB.lastIndexOf(b.id); if (k >= 0) w *= [0.45, 0.3, 0.2, 0.12, 0.06][Math.max(0, k - S.sonB.length + 5)]; if (!S.ans[b.id]) w *= 1.5; }
   return w;
 };
 C.bolgeTur = i => D.BOLGE[i].balik.filter(id => S.ans[id]).length;
@@ -151,7 +153,7 @@ C.isir = (yem, ops = {}) => {  // oltaya ne geldi?
     const b = D.BM[oz[0]], f = C.uret(b, { x: 1, duz: 1 }); f.kg = +(f.kg * 1.35).toPrecision(3); f.cm = Math.round(f.cm * 11) / 10; f.oz = bl; f.g = 1.25; return f;
   }
   const s = C.sans() * (ops.atis === 2 ? 1.25 : 1) * (ops.suru ? 1.15 : 1);
-  const b = C.sec(bl, { yem, sans: s }); return C.uret(b, { bonus: (ops.atis === 2 ? 0.05 : 0) + (ops.uzak || 0) });
+  const b = C.sec(bl, { yem, sans: s, cesit: 1 }); S.sonB.push(b.id); if (S.sonB.length > 5) S.sonB.shift(); return C.uret(b, { bonus: (ops.atis === 2 ? 0.05 : 0) + (ops.uzak || 0) });
 };
 C.zorluk = f => {  // balığın gücü / ekipmanın gücü
   const b = D.BM[f.b], P = 7.6 * Math.pow(1.305, b.bolge) * D.RAR[b.rar].pow * (f.oz !== undefined ? 1.45 : 1) * (0.72 + 0.62 * f.x) * f.g;
