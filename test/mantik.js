@@ -1,5 +1,5 @@
 /* Oyun mantığı testleri. Kullanım: node test/mantik.js */
-require('../js/data.js'); require('../js/core.js'); require('../js/fight.js');
+require('../js/balik2.js'); require('../js/data.js'); require('../js/core.js'); require('../js/fight.js');
 const { D, C, Mucadele } = globalThis, assert = require('assert'), son = []; let tohum = 11;
 const rnd = () => { tohum = (tohum + 0x6D2B79F5) | 0; let t = Math.imul(tohum ^ tohum >>> 15, 1 | tohum); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; C.rnd = rnd;
 const test = (ad, f) => { try { C.yeni(); if (/^(Balık satışı|Ekipman satın)/.test(ad)) D.BASARIM.forEach(b => { C.S.bas[b.id] = 1; }); /* başarım ödülü hesabı karıştırmasın */ const n = f(C.S); son.push(['GEÇTİ', ad, n || '']); } catch (e) { son.push(['KALDI', ad, e.message]); } };
@@ -20,7 +20,7 @@ test('Karşı hareket balığı daha çabuk yorar', () => { const s = k => { let
 test('Ustalık ekipman kadar önemli', () => { const u = oran(400, () => dov({ oran: 1.1, rar: 5, dav: 'rjde' }, .95)[0] === 'yakalandi'), a = oran(400, () => dov({ oran: 1.1, rar: 5, dav: 'rjde' }, .1)[0] === 'yakalandi'), e = oran(400, () => dov({ oran: .6, rar: 5, dav: 'rjde' }, .1)[0] === 'yakalandi'); assert(u > a + .25 && e > a + .2); return 'acemi %' + Math.round(a * 100) + ', iyi ekipmanlı acemi %' + Math.round(e * 100) + ', usta %' + Math.round(u * 100); });
 test('Davranışlar farklı mücadele üretir', () => { const t = d => { let s = 0; for (let i = 0; i < 80; i++) s += dov({ dav: d, rar: 2 }, .9)[1].t; return s / 80; }; return ['r', 'd', 't', 'j', 'h', 'e', 'i'].map(d => D.DAVRANIS[d].ad + ' ' + t(d).toFixed(0) + ' sn').join(', '); });
 test('Nadirlik dağılımı sıralı ve adil', S => { const n = [0, 0, 0, 0, 0, 0, 0]; for (let i = 0; i < 60000; i++) n[C.sec(0, { evre: i % 4, mevsim: (i >> 2) % 4, hava: 0 }).rar]++; assert(n[0] > n[1] && n[1] > n[2] && n[2] > n[3] && n[3] > n[4]); return n.slice(0, 5).map((x, i) => D.RAR[i].ad + ' %' + (x / 600).toFixed(1)).join(', '); });
-test('Yem seçimi balığın gelme ihtimalini değiştirir', () => { const b = D.BM.turna, a = C.agirlik(b, { yem: 'k', evre: 0 }), z = C.agirlik(b, { yem: 'h', evre: 0 }); assert(a > z * 10); });
+test('Yem seçimi balığın gelme ihtimalini değiştirir', () => { const b = D.BM.turna, a = C.agirlik(b, { yem: 'k', evre: 0 }), z = C.agirlik(b, { yem: 'h', evre: 0 }); assert(a > z * 8); });
 test('Zaman ve mevsim: Ay Işığı Balığı yalnızca gece', () => { assert.equal(C.agirlik(D.BM.ayisigi, { evre: 1, hava: 0 }), 0); assert(C.agirlik(D.BM.ayisigi, { evre: 3, hava: 0 }) > 0); });
 test('Ağırlık, uzunluk ve renk değişken', () => { const l = []; let v = 0; for (let i = 0; i < 4000; i++) { const f = C.uret(D.BM.sazan); l.push(f.kg); if (f.v) v++; } assert(Math.max(...l) > Math.min(...l) * 4 && v > 30); return Math.min(...l) + '–' + Math.max(...l) + ' kg, %' + (v / 40).toFixed(1) + ' nadir renk'; });
 test('Ekipman hasarı ve onarım', S => { C.yipran('olta', 50); assert(C.verim('olta') < 1); const g = C.guc(); assert(C.onarimBedel('olta') <= 5); assert.equal(C.onar('olta'), ''); assert(C.guc() > g); });

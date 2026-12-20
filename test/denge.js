@@ -1,5 +1,5 @@
 /* Uzun süreli denge ölçümü: yapay oyuncu 100 TL ile başlar, gerçekçi sürelerle oynar. Kullanım: node test/denge.js [saat] [yetenek] [tohum] */
-require('../js/data.js'); require('../js/core.js'); require('../js/fight.js');
+require('../js/balik2.js'); require('../js/data.js'); require('../js/core.js'); require('../js/fight.js');
 const { D, C, Mucadele } = globalThis; let s = +(process.argv[4] || 7);
 const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 C.rnd = rnd; const SAAT = +(process.argv[2] || 30), Y = +(process.argv[3] || 0.6), SESSIZ = process.argv[5] === 'q';
