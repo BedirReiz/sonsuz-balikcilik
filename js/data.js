@@ -209,7 +209,7 @@ sonsuzluk|Sonsuzluk Balığı||6|888|8888|500|1600|z|*|*|rdtjhe|sonsuz|1a0a4a,7a
 D.BALIK = []; D.BM = {};
 D.BOLGE.forEach((b, bi) => {
   b.i = bi; b.balik = [];
-  F[b.id].trim().split('\n').forEach((s, k) => {
+  (F[b.id].trim() + '\n' + ((root.BALIK_EK || {})[b.id] || '').trim()).trim().split('\n').forEach((s, k) => {
     const a = s.split('|');
     const c = a[13].split(',').map(x => '#' + x);
     const o = { id: a[0], ad: a[1], latin: a[2], kurgu: !a[2], rar: +a[3], kg: [+a[4], +a[5]], cm: [+a[6], +a[7]], yem: a[8], evre: a[9] === '*' ? 'soag' : a[9], mev: a[10] === '*' ? 'iysk' : a[10].replace('ı', ''), dav: a[11], bicim: a[12], renk: c, desen: a[14], akv: a[15], bilgi: a[16], bolge: bi, no: D.BALIK.length + 1 };

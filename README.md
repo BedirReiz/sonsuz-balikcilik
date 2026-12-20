@@ -39,7 +39,7 @@ Bilgisayarda boşluk tuşu sarar, ok tuşları oltayı yatırır.
 ## Dosyalar
 | Dosya | İşi |
 |---|---|
-| js/data.js | Balıklar, bölgeler, ekipman, hazineler, rakipler, başarımlar |
+| js/data.js, js/balik2.js | Balıklar, bölgeler, ekipman, hazineler, rakipler, başarımlar |
 | js/core.js | Zaman, ekonomi, kayıt, turnuva, işletme, filo, çevrimdışı gelir |
 | js/fight.js | Misina gerginliği ve balık davranışları |
 | js/fishart.js, js/scene.js | Balık çizimi ve manzaralar |
