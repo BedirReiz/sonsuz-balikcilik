@@ -1,0 +1,13 @@
+{
+  "name": "Sonsuz Balıkçılık — Okyanusun Sırları",
+  "short_name": "Balıkçılık",
+  "description": "Keşif ve gelişim odaklı, çevrimdışı çalışan balıkçılık simülasyonu.",
+  "lang": "tr", "dir": "ltr", "id": "./", "start_url": "./index.html", "scope": "./",
+  "display": "standalone", "orientation": "any",
+  "background_color": "#06182b", "theme_color": "#06182b", "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

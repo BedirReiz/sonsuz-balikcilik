@@ -1,0 +1,6 @@
+/* Çevrimdışı önbellek. Dosya değiştiğinde SURUM değerini artır. */
+const SURUM = 'sonsuz-balikcilik-v2';
+const DOSYA = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/data.js', 'js/core.js', 'js/fight.js', 'js/fishart.js', 'js/scene.js', 'js/audio.js', 'js/fishing.js', 'js/icons.js', 'js/ui.js', 'js/main.js', 'fonts/rubik-latin-wght-normal.woff2', 'fonts/rubik-latin-ext-wght-normal.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maske-512.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYA.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('sonsuz-balikcilik-') && x !== SURUM).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return; e.respondWith(caches.open(SURUM).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request).then(y => { if (y.ok) { const k = y.clone(); caches.open(SURUM).then(c => c.put(e.request, k)); } return y; }).catch(() => e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))); });
